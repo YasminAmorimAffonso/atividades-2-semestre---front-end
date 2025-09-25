@@ -1,0 +1,17 @@
+function Dashboard(){
+    return (
+        <div className="min-h-screen bg-gray-100 flex flex-col">
+            {/* min-h-screen: ocupa o minimo da altura da tela inteira 
+            bg-gray-100: cor de fundo cinza clarao
+            flex flex-col: layuot principal em coluna(cabeçalho em cima, conteúdo embaixo
+            */}
+            {/*Cabeçalho*/}
+            <header className="bg-blue-600 text-white p-4 flex justify-between items-center shadow">
+                {/*
+                bg-blue-600: cor de fundo azul escuro
+                text-white: cor do texto
+                p-4}
+            </header>
+        </div>
+    )
+}

@@ -1,0 +1,34 @@
+function Dashboard(){
+    return (
+        <div className="min-h-screen bg-gray-100 flex flex-col">
+            {/* min-h-screen: ocupa o minimo da altura da tela inteira 
+            bg-gray-100: cor de fundo cinza clarao
+            flex flex-col: layuot principal em coluna(cabeçalho em cima, conteúdo embaixo
+            */}
+            {/*Cabeçalho*/}
+            <header className="bg-blue-600 text-white p-4 flex justify-between items-center shadow">
+                {/*
+                bg-blue-600: cor de fundo azul escuro
+                text-white: cor do texto
+                p-4: padding interno do item
+                flex: ativa o flexbox
+                justify-between: separa logo e o menu nos extremos
+                items-center: centralizando verticalmente os items
+                shadow: adiciona sombra ao cabeçalho */}
+                <h1 className="text-2xl font-bold">Painel Administrativo</h1>
+                {/*
+                text-2xl: tamanho do texto, neste caso, 2 x maior que o tamanho normal
+                font-bold: texto em negrito */}
+                <nav className="flex gap-4">
+                    <a href="#" className="hover:underline">Início</a>
+                    <a href="#" className="hover:underline">Usuários</a>
+                    <a href="#" className="hover:underline">Relatórios</a>
+                </nav>
+            </header>
+            {/*Layout com menu lateral e o conteúdo principal */}
+            <div className="flex flex-1">
+                
+            </div>
+        </div>
+    )
+}
