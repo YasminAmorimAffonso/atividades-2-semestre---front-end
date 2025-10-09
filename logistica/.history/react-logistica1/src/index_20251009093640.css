@@ -1,0 +1,45 @@
+/* src/index.css */
+
+/* 1) importa as camadas base do Tailwind (reset e variáveis) */
+@tailwind base;
+/* 2) importa os componentes utilitários do Tailwind */
+@tailwind components;
+/* 3) importa utilitários (classes utilitárias) */
+@tailwind utilities;
+
+/* =========================
+   Reutilização de estilos
+   ========================= */
+
+/* Criamos aqui classes reutilizáveis com @apply (pega utilitários tailwind e aplica). */
+
+/* Botão padrão reutilizável:
+   - usamos @apply para compor classes utilitárias do Tailwind
+   - assim, no React, basta usar className="btn" ou className="btn btn-primary"
+*/
+.btn {
+  /* layout básico do botão */
+  @apply inline-flex items-center justify-center rounded-md font-semibold;
+  /* espaçamento e foco */
+  @apply px-4 py-2 transition-colors outline-none;
+}
+
+/* Variante primária do botão (cor principal do projeto) */
+.btn-primary {
+  @apply bg-blue-600 text-white hover:bg-blue-700 focus:ring-2 focus:ring-blue-300;
+}
+
+/* Variante secundária (exemplo) */
+.btn-secondary {
+  @apply bg-gray-100 text-gray-800 hover:bg-gray-200;
+}
+
+/* Um card base reutilizável */
+.card {
+  @apply bg-white p-4 rounded-xl shadow-md;
+}
+
+/* Um utilitário custom que combina margens e responsividade */
+.section {
+  @apply my-6;
+}
