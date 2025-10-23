@@ -1,9 +1,0 @@
-/* src/index.css */
-
-/* 1) importa as camadas base do Tailwind (reset e variáveis) */
-@tailwind base;
-/* 2) importa os componentes utilitários do Tailwind */
-@tailwind components;
-/* 3) importa utilitários (classes utilitárias) */
-@tailwind utilities;
-

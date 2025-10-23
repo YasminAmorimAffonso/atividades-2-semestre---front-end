@@ -1,0 +1,64 @@
+/* src/index.css */
+
+/* 1) diretivas Tailwind — obrigatórias para importar utilitários */
+@import "tailwind/preflight";
+@tailwind utilities;   /* utilitários (text-, bg-, spacing, etc.) */
+
+/* ============================
+   Componente: botão reutilizável
+   Usamos @layer components para que Tailwind reconheça e treeshake.
+   ============================ */
+@layer components {
+  /* .btn -> classe base para botões (substitui placeholder %btn-base do Sass) */
+  .btn {
+    /* compõe utilitários do Tailwind */
+    @apply inline-flex items-center justify-center rounded-md font-medium;
+    @apply px-4 py-2 transition-colors duration-150 ease-in-out focus:outline-none;
+    /* ring para foco visível */
+    @apply focus:ring-2 focus:ring-offset-2 focus:ring-brand-500;
+  }
+
+  /* variante primária do botão */
+  .btn-primary {
+    /* aplicamos as classes base + cor */
+    @apply btn bg-brand-500 text-white hover:bg-brand-600;
+  }
+
+  /* variante outline (semelhante a um mixin do Sass) */
+  .btn-outline {
+    @apply btn bg-transparent border border-gray-300 text-gray-700 hover:bg-gray-50;
+  }
+}
+
+/* ============================
+   Card com nesting e parent selector (&)
+   Demonstramos aninhamento e &:hover
+   ============================ */
+.card {
+  @apply bg-white rounded-xl p-4 shadow-sm;
+
+  /* filho .card-title usando nesting: gera .card .card-title */
+  .card-title {
+    @apply text-lg font-semibold text-gray-800;
+  }
+
+  /* usa & para estados do próprio seletor pai (ex.: hover no .card) */
+  &:hover {
+    @apply shadow-lg;
+  }
+
+  /* modifica quando .card tem classe .featured (parent + modifier) */
+  &.featured {
+    @apply border-2 border-brand-500;
+  }
+}
+
+/* ============================
+   Exemplo de "placeholder" (Sass %) adaptado ao Tailwind
+   - Em Sass você faria %btn-base e @extend.
+   - Em Tailwind, você cria .btn em @layer components e reaplica com @apply.
+   ============================ */
+
+/* Se precisar garantir classes usadas dinamicamente, declare safelist
+   no tailwind.config.js (opcional) — por exemplo, se você gera 'btn-${variant}' dinamicamente.
+*/
